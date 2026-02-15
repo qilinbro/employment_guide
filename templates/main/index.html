@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 首页横幅 -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">找到理想工作</h1>
+                <p class="lead mb-4">
+                    智能匹配系统帮助您快速找到最适合的职位，
+                    专业的就业指导助您成功求职。
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('jobs.index') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-search"></i> 开始求职
+                    </a>
+                    {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-person-plus"></i> 立即注册
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="bi bi-briefcase-fill" style="font-size: 12rem; opacity: 0.8;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 统计数据 -->
+<section class="stats-section py-4 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h3 class="text-primary mb-1">{{ stats.total_jobs }}</h3>
+                    <p class="mb-0 text-muted">活跃职位</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h3 class="text-primary mb-1">{{ stats.total_users }}</h3>
+                    <p class="mb-0 text-muted">注册用户</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h3 class="text-primary mb-1">{{ stats.total_guides }}</h3>
+                    <p class="mb-0 text-muted">就业指南</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h3 class="text-primary mb-1">{{ stats.new_jobs_this_week }}</h3>
+                    <p class="mb-0 text-muted">本周新增</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container my-5">
+    <!-- 推荐职位 -->
+    {% if featured_jobs %}
+    <section class="featured-jobs mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-star-fill text-warning"></i> 推荐职位</h2>
+            <a href="{{ url_for('jobs.index') }}" class="btn btn-outline-primary">
+                查看更多 <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="row">
+            {% for job in featured_jobs %}
+            <div class="col-lg-6 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-1">
+                                <a href="{{ url_for('jobs.detail', id=job.id) }}" 
+                                   class="text-decoration-none">{{ job.title }}</a>
+                            </h5>
+                            <span class="badge bg-warning">推荐</span>
+                        </div>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-building"></i> {{ job.company }}
+                        </p>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-geo-alt"></i> {{ job.location or '不限' }}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-success">
+                                {{ (job.salary_min, job.salary_max) | format_salary }}
+                            </span>
+                            <small class="text-muted">
+                                {{ job.created_at | time_ago }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <div class="row">
+        <!-- 最新职位 -->
+        <div class="col-lg-8">
+            <section class="latest-jobs">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3><i class="bi bi-clock"></i> 最新职位</h3>
+                    <a href="{{ url_for('jobs.index') }}" class="btn btn-sm btn-outline-primary">
+                        查看全部
+                    </a>
+                </div>
+                
+                {% for job in latest_jobs %}
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="card-title mb-1">
+                                    <a href="{{ url_for('jobs.detail', id=job.id) }}" 
+                                       class="text-decoration-none">{{ job.title }}</a>
+                                </h6>
+                                <p class="text-muted mb-2">
+                                    <i class="bi bi-building"></i> {{ job.company }}
+                                    <span class="ms-3">
+                                        <i class="bi bi-geo-alt"></i> {{ job.location or '不限' }}
+                                    </span>
+                                </p>
+                                {% if job.skills_required %}
+                                <div class="mb-2">
+                                    {% for skill in job.get_skills_required_list()[:3] %}
+                                    <span class="badge bg-light text-dark me-1">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="fw-bold text-success mb-2">
+                                    {{ (job.salary_min, job.salary_max) | format_salary }}
+                                </div>
+                                <small class="text-muted">
+                                    {{ job.created_at | time_ago }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </section>
+        </div>
+
+        <!-- 侧边栏 -->
+        <div class="col-lg-4">
+            <!-- 就业指南 -->
+            <section class="latest-guides mb-4">
+                <h5><i class="bi bi-book"></i> 就业指南</h5>
+                <div class="card">
+                    <div class="card-body">
+                        {% for guide in latest_guides %}
+                        <div class="mb-3">
+                            <h6 class="mb-1">
+                                <a href="{{ url_for('guides.detail', id=guide.id) }}" 
+                                   class="text-decoration-none">{{ guide.title }}</a>
+                            </h6>
+                            <small class="text-muted">{{ guide.created_at | time_ago }}</small>
+                        </div>
+                        {% if not loop.last %}<hr class="my-2">{% endif %}
+                        {% endfor %}
+                        
+                        <div class="text-center mt-3">
+                            <a href="{{ url_for('guides.index') }}" class="btn btn-sm btn-primary">
+                                查看更多指南
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 快速搜索 -->
+            <section class="quick-search mb-4">
+                <h5><i class="bi bi-search"></i> 快速搜索</h5>
+                <div class="card">
+                    <div class="card-body">
+                        <form method="GET" action="{{ url_for('jobs.index') }}">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="keyword" 
+                                       placeholder="职位关键词">
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" name="location">
+                                    <option value="">选择城市</option>
+                                    <option value="北京">北京</option>
+                                    <option value="上海">上海</option>
+                                    <option value="深圳">深圳</option>
+                                    <option value="广州">广州</option>
+                                    <option value="杭州">杭州</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search"></i> 搜索职位
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 热门标签 -->
+            <section class="popular-tags">
+                <h5><i class="bi bi-tags"></i> 热门标签</h5>
+                <div class="card">
+                    <div class="card-body">
+                        <a href="{{ url_for('jobs.index', keyword='Python') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">Python</a>
+                        <a href="{{ url_for('jobs.index', keyword='Java') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">Java</a>
+                        <a href="{{ url_for('jobs.index', keyword='前端') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">前端</a>
+                        <a href="{{ url_for('jobs.index', keyword='数据分析') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">数据分析</a>
+                        <a href="{{ url_for('jobs.index', keyword='产品经理') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">产品经理</a>
+                        <a href="{{ url_for('jobs.index', keyword='运营') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">运营</a>
+                        <a href="{{ url_for('jobs.index', keyword='设计') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">设计</a>
+                        <a href="{{ url_for('jobs.index', keyword='市场') }}" class="btn btn-sm btn-outline-primary me-2 mb-2">市场</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- 特色功能 -->
+<section class="features-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>为什么选择我们？</h2>
+            <p class="text-muted">专业的求职服务，助您职业发展</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-item">
+                    <i class="bi bi-cpu-fill text-primary" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">智能匹配</h4>
+                    <p class="text-muted">
+                        基于您的技能和偏好，智能推荐最适合的职位
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-item">
+                    <i class="bi bi-shield-check-fill text-primary" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">信息真实</h4>
+                    <p class="text-muted">
+                        所有职位信息经过审核，确保真实可靠
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-item">
+                    <i class="bi bi-headset text-primary" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">专业指导</h4>
+                    <p class="text-muted">
+                        提供简历优化、面试技巧等专业求职指导
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

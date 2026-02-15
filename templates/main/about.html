@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 关于我们横幅 -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">关于我们</h1>
+                <p class="lead mb-4">
+                    就业信息推荐与指南系统致力于为求职者提供专业、高效的就业服务
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 平台介绍 -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <h2 class="h3 fw-bold text-primary mb-3">
+                    <i class="bi bi-bullseye me-2"></i>我们的使命
+                </h2>
+                <p class="text-muted">
+                    我们致力于通过技术创新和专业服务，为每一位求职者提供个性化的就业指导和精准的职位匹配，
+                    帮助人才实现职业理想，促进就业市场的良性发展。
+                </p>
+                <ul class="list-unstyled mt-3">
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>专业的职业规划指导</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>智能的岗位匹配算法</li>
+                    <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>丰富的就业资源整合</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <h2 class="h3 fw-bold text-primary mb-3">
+                    <i class="bi bi-lightbulb me-2"></i>平台愿景
+                </h2>
+                <p class="text-muted">
+                    成为国内领先的智能就业服务平台，通过大数据分析和人工智能技术，
+                    构建高效的人才与岗位匹配生态系统，让每个人都能找到适合自己的理想工作。
+                </p>
+                <div class="bg-light p-4 rounded mt-3">
+                    <p class="mb-0 fw-semibold text-dark">
+                        <i class="bi bi-quote text-primary me-2"></i>
+                        "让优秀的人才与合适的机会相遇，创造更美好的职业未来。"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心功能 -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-gear-fill me-2"></i>核心功能
+                </h2>
+                <p class="text-muted lead">整合多项专业功能，为您提供全方位的就业服务</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-search fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">智能职位搜索</h5>
+                        <p class="card-text text-muted">
+                            基于AI算法的智能搜索系统，根据您的技能、经验和偏好，精准匹配最适合的职位机会。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-success bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-person-check fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">个性化推荐</h5>
+                        <p class="card-text text-muted">
+                            深度分析用户画像，结合行业趋势和市场需求，为每位用户提供个性化的职位推荐服务。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-info bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-book fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">就业指导</h5>
+                        <p class="card-text text-muted">
+                            提供简历优化、面试技巧、职业规划等专业就业指导，助您在求职路上更加自信从容。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-warning bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-graph-up fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">数据分析</h5>
+                        <p class="card-text text-muted">
+                            实时分析就业市场趋势，为求职者提供行业薪资水平、热门技能等有价值的参考数据。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-danger bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-shield-check fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">信息安全</h5>
+                        <p class="card-text text-muted">
+                            严格保护用户隐私信息，采用多重加密技术，确保个人数据和求职信息的绝对安全。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-secondary bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-headset fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">专业服务</h5>
+                        <p class="card-text text-muted">
+                            7x24小时在线客服支持，专业的就业顾问团队，随时为您解答求职过程中的各种问题。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 发展历程 -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-clock-history me-2"></i>发展历程
+                </h2>
+                <p class="text-muted lead">见证我们的成长，共同创造就业服务新纪元</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="timeline">
+                    <div class="timeline-item mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center">
+                                <div class="timeline-badge bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">2024</span>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="timeline-content">
+                                    <h5 class="fw-bold text-primary">平台上线</h5>
+                                    <p class="text-muted mb-0">
+                                        就业信息推荐与指南系统正式上线，开始为广大求职者提供专业的就业服务。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center">
+                                <div class="timeline-badge bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">2025</span>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="timeline-content">
+                                    <h5 class="fw-bold text-success">智能升级</h5>
+                                    <p class="text-muted mb-0">
+                                        引入AI智能匹配算法，大幅提升职位推荐的精准度，用户满意度显著提升。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center">
+                                <div class="timeline-badge bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">2026</span>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="timeline-content">
+                                    <h5 class="fw-bold text-info">持续优化</h5>
+                                    <p class="text-muted mb-0">
+                                        不断完善系统功能，新增数据爬虫、就业指南等模块，为用户提供更全面的服务。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 数据统计 -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <h3 class="display-4 fw-bold mb-2">{{ stats.total_jobs or '1000+' }}</h3>
+                    <p class="mb-0">活跃职位</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <h3 class="display-4 fw-bold mb-2">{{ stats.total_users or '5000+' }}</h3>
+                    <p class="mb-0">注册用户</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <h3 class="display-4 fw-bold mb-2">{{ stats.total_guides or '100+' }}</h3>
+                    <p class="mb-0">就业指南</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-item">
+                    <h3 class="display-4 fw-bold mb-2">95%</h3>
+                    <p class="mb-0">用户满意度</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 联系我们 -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="fw-bold text-primary mb-4">
+                    <i class="bi bi-envelope me-2"></i>联系我们
+                </h2>
+                <p class="text-muted mb-4">
+                    如果您有任何问题或建议，欢迎随时与我们联系。我们将竭诚为您服务！
+                </p>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="contact-item">
+                            <i class="bi bi-telephone-fill text-primary fs-3 mb-2"></i>
+                            <h6 class="fw-bold">客服热线</h6>
+                            <p class="text-muted mb-0">400-888-9999</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-item">
+                            <i class="bi bi-envelope-fill text-primary fs-3 mb-2"></i>
+                            <h6 class="fw-bold">邮箱地址</h6>
+                            <p class="text-muted mb-0">service@employment-guide.com</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-item">
+                            <i class="bi bi-clock-fill text-primary fs-3 mb-2"></i>
+                            <h6 class="fw-bold">服务时间</h6>
+                            <p class="text-muted mb-0">7×24小时在线</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="bi bi-chat-dots"></i> 在线咨询
+                    </a>
+                    <a href="{{ url_for('jobs.index') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-search"></i> 开始求职
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<style>
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50px;
+    width: 2px;
+    height: 60px;
+    background-color: #e9ecef;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+    .timeline-item::after {
+        left: 25px;
+    }
+}
+
+.feature-icon {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+.stat-item h3 {
+    background: linear-gradient(45deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.contact-item {
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+}
+</style>
+{% endblock %}

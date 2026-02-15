@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- 侧边栏导航 -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-person-circle"></i> 个人中心</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('auth.profile') }}" class="list-group-item list-group-item-action active">
+                        <i class="bi bi-person"></i> 基本信息
+                    </a>
+                    <a href="{{ url_for('auth.change_password') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-lock"></i> 修改密码
+                    </a>
+                    <a href="{{ url_for('jobs.my_applications') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-text"></i> 我的申请
+                    </a>
+                    <a href="{{ url_for('jobs.recommendations') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-star"></i> 推荐职位
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-person"></i> 个人信息管理</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- 基本信息 -->
+                        <h6 class="text-primary mb-3"><i class="bi bi-info-circle"></i> 基本信息</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.real_name.label(class="form-label") }}
+                                {{ form.real_name(class="form-control" + (" is-invalid" if form.real_name.errors else "")) }}
+                                {% if form.real_name.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.real_name.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.gender.label(class="form-label") }}
+                                {{ form.gender(class="form-select" + (" is-invalid" if form.gender.errors else "")) }}
+                                {% if form.gender.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.gender.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.age.label(class="form-label") }}
+                                {{ form.age(class="form-control" + (" is-invalid" if form.age.errors else "")) }}
+                                {% if form.age.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.age.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.phone.label(class="form-label") }}
+                                {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else "")) }}
+                                {% if form.phone.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.phone.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- 教育背景 -->
+                        <h6 class="text-primary mb-3 mt-4"><i class="bi bi-mortarboard"></i> 教育背景</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.education.label(class="form-label") }}
+                                {{ form.education(class="form-select" + (" is-invalid" if form.education.errors else "")) }}
+                                {% if form.education.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.education.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.major.label(class="form-label") }}
+                                {{ form.major(class="form-control" + (" is-invalid" if form.major.errors else "")) }}
+                                {% if form.major.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.major.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.work_experience.label(class="form-label") }}
+                                {{ form.work_experience(class="form-control" + (" is-invalid" if form.work_experience.errors else "")) }}
+                                {% if form.work_experience.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.work_experience.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6"></div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.skills.label(class="form-label") }}
+                            {{ form.skills(class="form-control" + (" is-invalid" if form.skills.errors else ""), rows="3") }}
+                            {% if form.skills.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.skills.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">请用逗号分隔不同的技能，如：Python, JavaScript, 数据分析</div>
+                        </div>
+                        
+                        <!-- 求职意向 -->
+                        <h6 class="text-primary mb-3 mt-4"><i class="bi bi-target"></i> 求职意向</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.target_city.label(class="form-label") }}
+                                {{ form.target_city(class="form-control" + (" is-invalid" if form.target_city.errors else "")) }}
+                                {% if form.target_city.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.target_city.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.target_position.label(class="form-label") }}
+                                {{ form.target_position(class="form-control" + (" is-invalid" if form.target_position.errors else "")) }}
+                                {% if form.target_position.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.target_position.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {{ form.expected_salary_min.label(class="form-label") }}
+                                {{ form.expected_salary_min(class="form-control" + (" is-invalid" if form.expected_salary_min.errors else "")) }}
+                                {% if form.expected_salary_min.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.expected_salary_min.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.expected_salary_max.label(class="form-label") }}
+                                {{ form.expected_salary_max(class="form-control" + (" is-invalid" if form.expected_salary_max.errors else "")) }}
+                                {% if form.expected_salary_max.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.expected_salary_max.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('main.index') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> 返回首页
+                            </a>
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 表单验证提示
+$(document).ready(function() {
+    // 薪资范围验证
+    $('#expected_salary_min, #expected_salary_max').on('blur', function() {
+        var min_salary = parseInt($('#expected_salary_min').val()) || 0;
+        var max_salary = parseInt($('#expected_salary_max').val()) || 0;
+        
+        if (min_salary > 0 && max_salary > 0 && max_salary < min_salary) {
+            $('#expected_salary_max').addClass('is-invalid');
+            if (!$('#expected_salary_max').next('.invalid-feedback').length) {
+                $('#expected_salary_max').after('<div class="invalid-feedback">薪资上限不能小于下限</div>');
+            }
+        } else {
+            $('#expected_salary_max').removeClass('is-invalid');
+            $('#expected_salary_max').next('.invalid-feedback').remove();
+        }
+    });
+});
+</script>
+{% endblock %}
